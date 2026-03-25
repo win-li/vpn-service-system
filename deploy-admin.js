@@ -50,7 +50,7 @@ async function deploy() {
     // 1. 创建目录
     console.log('\n📁 创建目录...');
     await runCommand('mkdir -p ~/vpn/admin/src/{app,components,lib}');
-    await runCommand('mkdir -p ~/vpn/admin/src/app/{login,dashboard,users,nodes,orders,coupons,user-limits,audit-logs,recharges}');
+    await runCommand('mkdir -p ~/vpn/admin/src/app/{login,dashboard,analytics,users,nodes,orders,coupons,user-limits,audit-logs,recharges}');
     
     // 2. 上传配置文件
     console.log('\n📦 上传配置文件...');
@@ -67,6 +67,8 @@ async function deploy() {
       'src/app/login/page.tsx',
       'src/app/dashboard/page.tsx',
       'src/app/dashboard/DashboardContent.tsx',
+      'src/app/analytics/page.tsx',
+      'src/app/analytics/AnalyticsContent.tsx',
       'src/app/users/page.tsx',
       'src/app/users/UsersContent.tsx',
       'src/app/nodes/page.tsx',

@@ -13,7 +13,8 @@ import {
   SafetyOutlined,
   FileTextOutlined,
   WalletOutlined,
-  SettingOutlined
+  SettingOutlined,
+  BarChartOutlined
 } from '@ant-design/icons';
 import { api } from '@/lib/api';
 
@@ -54,6 +55,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
   const menuItems = [
     { key: '/dashboard', icon: <DashboardOutlined />, label: '仪表盘' },
+    { key: '/analytics', icon: <BarChartOutlined />, label: '数据分析' },
     { key: '/users', icon: <UserOutlined />, label: '用户管理' },
     { key: '/user-limits', icon: <SettingOutlined />, label: '限速设置' },
     { key: '/nodes', icon: <GlobalOutlined />, label: '节点管理' },

@@ -164,6 +164,39 @@ class ApiClient {
   async getPaymentStatus(orderNo: string) {
     return this.request<{ success: boolean; status: string }>(`/payment/status/${orderNo}`);
   }
+
+  // 数据分析
+  async getAnalyticsOverview() {
+    return this.request<{ success: boolean; data: any }>('/analytics/overview');
+  }
+
+  async getUserGrowth(days: number = 30) {
+    return this.request<{ success: boolean; data: any[] }>(`/analytics/user-growth?days=${days}`);
+  }
+
+  async getRevenueTrend(days: number = 30) {
+    return this.request<{ success: boolean; data: any[] }>(`/analytics/revenue-trend?days=${days}`);
+  }
+
+  async getTrafficTrend(days: number = 30) {
+    return this.request<{ success: boolean; data: any[] }>(`/analytics/traffic-trend?days=${days}`);
+  }
+
+  async getNodePerformance() {
+    return this.request<{ success: boolean; data: any[] }>('/analytics/node-performance');
+  }
+
+  async getUserDistribution() {
+    return this.request<{ success: boolean; data: any[] }>('/analytics/user-distribution');
+  }
+
+  async getPackageSales() {
+    return this.request<{ success: boolean; data: any[] }>('/analytics/package-sales');
+  }
+
+  async getOnlineUsers() {
+    return this.request<{ success: boolean; data: any[] }>('/analytics/online-users');
+  }
 }
 
 export const api = new ApiClient();

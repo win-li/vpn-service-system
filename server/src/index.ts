@@ -52,6 +52,7 @@ import ticketRoutes from './routes/tickets';
 import paymentRoutes from './routes/payment';
 import couponRoutes from './routes/coupons';
 import auditLogRoutes from './routes/audit-logs';
+import analyticsRoutes from './routes/analytics';
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/nodes', nodeRoutes);
@@ -61,6 +62,7 @@ app.use('/api/v1/tickets', ticketRoutes);
 app.use('/api/v1/payment', paymentRoutes);
 app.use('/api/v1/coupons', couponRoutes);
 app.use('/api/v1/audit-logs', auditLogRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 // 404 处理
 app.use((req, res) => {
