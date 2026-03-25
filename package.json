@@ -1,0 +1,19 @@
+{
+  "name": "vpn",
+  "version": "1.0.0",
+  "description": "一个完整的 VPN 服务系统，支持多协议、多平台、商业化运营。",
+  "main": "deploy-ssh.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ssh2": "^1.17.0"
+  }
+}

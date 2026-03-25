@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # API 服务
+  api:
+    build: ./server/api
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/vpn
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./server/api:/app
+      - /app/node_modules
+
+  # VPN 节点服务
+  vpn-node:
+    build: ./server/vpn
+    ports:
+      - "51820:51820/udp"  # WireGuard
+      - "443:443"          # V2Ray
+    environment:
+      - NODE_ID=node-1
+      - API_URL=http://api:3000
+    depends_on:
+      - api
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+
+  # 管理后台
+  admin:
+    build: ./admin/web
+    ports:
+      - "8080:3000"
+    environment:
+      - API_URL=http://api:3000
+    volumes:
+      - ./admin/web:/app
+      - /app/node_modules
+
+  # PostgreSQL 数据库
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=vpn
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis 缓存
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # Prometheus 监控
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  # Grafana 可视化
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  postgres_data:
+  redis_data:
+  grafana_data:
